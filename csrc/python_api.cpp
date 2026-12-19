@@ -15,6 +15,7 @@
 #include "apis/experimental.hpp"
 #include "apis/hyperconnection.hpp"
 #include "apis/gemm.hpp"
+#include "apis/sm90_ffn.hpp"
 #include "apis/layout.hpp"
 #include "apis/locality_domain.hpp"
 #include "apis/mega_moe_inference.hpp"

@@ -964,6 +964,18 @@ m_grouped_fp4_gemm_nt_contiguous = m_grouped_fp8_fp4_gemm_nt_contiguous
 m_grouped_fp4_gemm_nt_masked = m_grouped_fp8_fp4_gemm_nt_masked
 
 
+def sm90_fp8_gate_up(out, x, w, sx, sw, round_silu=True):
+    """Write the SM90 GLM dense FFN activation into BF16 out [M, N].
+
+    x [M, 4096] and stacked gate/up weights w [2*N, 4096] are FP8 E4M3.
+    sx [M, 32] is M-major with a pitch divisible by four. sw [2*N/128, 32]
+    holds one FP32 scale per 128x128 weight block. N is the local TP width.
+    Clamp gate above 10 and up to [-10, 10]. With round_silu=True, round
+    SiLU(gate) to BF16 before multiplying by up.
+    """
+    _torch_ops.sm90_fp8_gate_up(out, x, w, sx, sw, round_silu)
+
+
 def bf16_mega_gate(
     x,
     weight,
@@ -1250,6 +1262,7 @@ _PUBLIC_API = [
     'get_symm_buffer_size_for_fp4_fp4_mega_moe', 'get_block_m_for_fp4_fp4_mega_moe',
     'nvfp4_mega_moe',
     'bf16_mega_gate',
+    'sm90_fp8_gate_up',
     # FP8/FP4 GEMMs
     'fp8_fp4_gemm_nt', 'fp8_fp4_gemm_nn',
     'fp8_fp4_gemm_tn', 'fp8_fp4_gemm_tt',

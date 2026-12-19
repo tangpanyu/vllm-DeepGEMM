@@ -62,6 +62,8 @@ from ._C import (
     m_grouped_bf16_gemm_nn_contiguous,
     m_grouped_bf16_gemm_nt_masked,
     k_grouped_bf16_gemm_tn_contiguous,
+    # SM90 dense FFN
+    sm90_fp8_gate_up,
     # MegaGate kernels
     bf16_mega_gate,
     # Einsum kernels
